@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>AI Resume Generator</h1>
+            <p>Generate ATS-optimized resumes tailored to any job description</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Step 1: Upload Resume -->
+            <section class="step-section">
+                <h2>Step 1: Upload Your Resume</h2>
+                <div class="upload-area" id="uploadArea">
+                    <input type="file" id="resumeFile" accept=".pdf" hidden>
+                    <div class="upload-content">
+                        <span class="upload-icon">📄</span>
+                        <p>Click here or drag & drop a PDF file</p>
+                        <p class="upload-hint">Maximum file size: 16MB</p>
+                    </div>
+                </div>
+                <div id="uploadStatus" class="status-message"></div>
+
+                <div class="resume-preview" id="resumePreview" style="display: none;">
+                    <h3>Resume Content:</h3>
+                    <textarea id="resumeContent" placeholder="Your resume content will appear here..."></textarea>
+                </div>
+            </section>
+
+            <!-- Step 2: Job Description -->
+            <section class="step-section">
+                <h2>Step 2: Paste Job Description</h2>
+                <textarea id="jobDescription" placeholder="Paste the job description here...
+
+Include:
+- Job title
+- Key responsibilities
+- Required skills and qualifications
+- Preferred experience"></textarea>
+            </section>
+
+            <!-- Step 3: Generate -->
+            <section class="step-section">
+                <h2>Step 3: Generate Resume</h2>
+
+                <div class="button-group">
+                    <button id="generateBtn" class="btn btn-primary btn-large">
+                        <span class="btn-icon">✨</span>
+                        Generate Optimized Resume
+                    </button>
+                </div>
+
+                <div id="generateStatus" class="status-message"></div>
+            </section>
+
+            <!-- Preview Section (hidden initially) -->
+            <section class="preview-section" id="previewSection" style="display: none;">
+                <div class="preview-header">
+                    <h2>Your Optimized Resume</h2>
+                    <button id="readyDownloadBtn" class="success-badge" type="button">Ready to Download</button>
+                </div>
+
+                <div class="preview-content" id="previewContent">
+                    <!-- Preview will be inserted here by JavaScript -->
+                </div>
+
+                <!-- Download Options -->
+                <div class="download-section" id="downloadSection">
+                    <h3>Download Your Resume</h3>
+                    <div class="download-buttons">
+                        <button id="downloadPdfBtn" class="btn btn-download btn-pdf">
+                            <span class="btn-icon">📄</span>
+                            Download PDF
+                        </button>
+                        <button id="downloadDocxBtn" class="btn btn-download btn-docx">
+                            <span class="btn-icon">📝</span>
+                            Download DOCX
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Premium: Refine Section -->
+                <div class="refine-section">
+                    <div class="refine-header">
+                        <h3>Refine Your Resume</h3>
+                        <span class="premium-hint">Fine-tune with AI</span>
+                    </div>
+                    <p class="refine-description">
+                        Not satisfied? Provide feedback to improve your resume. The AI will regenerate
+                        with your specific requirements.
+                    </p>
+                    <textarea id="feedbackInput" class="feedback-textarea" placeholder="Examples:
+• Make it more technical and detail-oriented
+• Emphasize leadership and management experience
+• Add more quantifiable achievements
+• Focus on specific skills like Python, AWS, etc.
+• Make the summary more impactful"></textarea>
+                    <button id="regenerateBtn" class="btn btn-secondary">
+                        <span class="btn-icon">🔄</span>
+                        Regenerate with Feedback
+                    </button>
+                </div>
+            </section>
+        </div>
+
+        <footer>
+            <p>Powered by AI | ATS-Optimized Resumes</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
